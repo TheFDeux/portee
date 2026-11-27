@@ -104,7 +104,7 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.18); }
 .tabs button[aria-selected="true"] { color: var(--ink); }
 .tabs .count { font-size: 11px; background: rgba(29, 26, 22, .07); padding: 1px 7px; border-radius: 99px; transition: background .2s, color .2s; }
 .tabs button[aria-selected="true"] .count { background: var(--ink); color: #fff; }
-.tabs .bar { position: absolute; bottom: -1px; height: 2px; background: var(--ink); border-radius: 2px; transition: left .45s var(--ease), width .45s var(--ease); }
+.tabs .bar { position: absolute; left: 0; bottom: -1px; width: 1px; height: 2px; background: var(--ink); transform-origin: 0 0; transition: transform .45s var(--ease); }
 .count.bump { animation: bump .45s var(--spring); }
 @keyframes bump { 40% { transform: scale(1.35); } }
 
@@ -200,9 +200,9 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
 @media (max-width: 760px) {
-  .panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 62vh; height: 62dvh; border-radius: 26px 26px 0 0; border-bottom: 0; transition: height .5s var(--ease); animation-name: sheetIn; padding-bottom: env(safe-area-inset-bottom); }
+  .panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 62vh; height: 62dvh; border-radius: 26px 26px 0 0; border-bottom: 0; transition: transform .5s var(--ease); animation-name: sheetIn; padding-bottom: env(safe-area-inset-bottom); }
   @keyframes sheetIn { from { transform: translateY(60%); } }
-  .panel.collapsed { height: 238px; }
+  .panel.collapsed { transform: translateY(calc(62dvh - 238px)); }
   .panel { overflow-y: auto; overscroll-behavior: contain; }
   .body { flex: none; overflow: visible; }
   .tabs { position: sticky; top: 0; z-index: 2; background: var(--solid); }

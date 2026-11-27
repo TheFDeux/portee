@@ -450,7 +450,7 @@ $('#savedSort').addEventListener('click', e => {
 // Tabs
 function moveBar() {
   const t = document.querySelector('.tabs [aria-selected="true"]');
-  Object.assign($('#tabBar').style, { left: t.offsetLeft + 'px', width: t.offsetWidth + 'px' });
+  $('#tabBar').style.transform = `translateX(${t.offsetLeft}px) scaleX(${t.offsetWidth})`;
 }
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]');
@@ -466,9 +466,9 @@ document.querySelector('.tabs').addEventListener('click', e => {
   moveBar();
   $('#panel').classList.remove('collapsed');
 });
-addEventListener('resize', moveBar);
-document.fonts?.ready.then(moveBar);
-moveBar();
+// Tab widths change when the web font arrives and on resize.
+const tabObserver = new ResizeObserver(moveBar);
+document.querySelectorAll('.tabs [data-tab]').forEach(t => tabObserver.observe(t));
 
 $('#handle').addEventListener('click', () => $('#panel').classList.toggle('collapsed'));
 
