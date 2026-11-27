@@ -1,0 +1,9 @@
+{
+  "name": "portee",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/fetch-data.mjs",
+    "test": "node test.mjs"
+  }
+}
